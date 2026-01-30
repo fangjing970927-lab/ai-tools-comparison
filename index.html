@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 编程工具资费对比研究 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.5); }
+        .tab-active { border-bottom: 2px solid #6366f1; color: white; }
+    </style>
+</head>
+<body class="bg-[#020617] text-slate-200 antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // 核心数据模型
+        const toolsData = {
+            kimi: {
+                id: 'kimi', name: 'Kimi Code', company: 'Moonshot AI',
+                price: '会员制 (~¥20-30/月)', quota: '300-1200次 / 5小时',
+                tech: 'Kimi k2.5 (Thinking Mode)', color: 'from-purple-500 to-indigo-600',
+                pros: ['配额极高 (竞品6-20倍)', '支持高频 Agent 循环', '长上下文优化'],
+                cons: ['需绑定超级应用会员', '主要面向中国市场'],
+                conclusion: '高频重度用户的首选，目前市场上唯一能肆无忌惮使用 Agent 模式的产品。'
+            },
+            cursor: {
+                id: 'cursor', name: 'Cursor', company: 'Anysphere',
+                price: '$20/月 (Pro)', quota: '$20 额度池 + Auto',
+                tech: 'Shadow Workspace', color: 'from-slate-600 to-slate-900',
+                pros: ['Tab 补全体验最佳', 'Shadow Workspace 实时纠错', '生态成熟'],
+                cons: ['重度 Agent 模式下额度消耗快', '资费较贵'],
+                conclusion: '专业开发者的标准配置，交互细节打磨到了极致。'
+            },
+            trae: {
+                id: 'trae', name: 'Trae', company: 'ByteDance',
+                price: '$10/月 (首月$3)', quota: '600次快速 + 无限慢速',
+                tech: 'Claude 3.5 / Doubao', color: 'from-cyan-400 to-blue-600',
+                pros: ['无限慢速队列 (算力套利)', '功能完全对齐 Cursor', '性价比极高'],
+                cons: ['海外用户存在隐私顾虑', '烧钱扩张模式的可持续性存疑'],
+                conclusion: '价格敏感型开发者和羊毛党的首选，利用慢速队列完成大量辅助工作。'
+            },
+            claude: {
+                id: 'claude', name: 'Claude Code', company: 'Anthropic',
+                price: '$20 - $200/月', quota: '10-40次 / 5小时 (Pro)',
+                tech: 'CLI Agent', color: 'from-orange-500 to-red-600',
+                pros: ['逻辑推理能力最强', '极致的终端集成', '适合复杂逻辑重构'],
+                cons: ['Pro版配额极低', '价格极其昂贵'],
+                conclusion: '精英开发者的生产力工具，对算力的定价体现了顶级智力的溢价。'
+            },
+            google: {
+                id: 'google', name: 'Antigravity', company: 'Google',
+                price: '免费预览 / ~$20', quota: '周限制 (Weekly Limits)',
+                tech: 'Gemini 3 Pro', color: 'from-blue-500 to-emerald-500',
+                pros: ['原生 Google Cloud 集成', '多 Agent 并行管理', '1M+ 超长上下文'],
+                cons: ['周限制机制影响工作连续性', '免费版不稳定'],
+                conclusion: 'Google 生态重度用户推荐使用，否则周限制机制是噩梦。'
+            }
+        };
+
+        const App = () => {
+            const [view, setView] = useState('overview');
+            const [selectedId, setSelectedId] = useState('kimi');
+            const current = toolsData[selectedId];
+
+            return (
+                <div className="max-w-6xl mx-auto px-6 py-12">
+                    {/* Header */}
+                    <header className="mb-12">
+                        <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 mb-4">
+                            2025-2026 全球 Vibe Coding 生态与资费研究报告
+                        </h1>
+                        <p className="text-slate-400 max-w-3xl leading-relaxed">
+                            软件开发正步入"代理编码"时代。以下是 Kimi Code 与全球主流 AI IDE 的核心资费对比与决策建议。
+                        </p>
+                    </header>
+
+                    {/* Nav Tabs */}
+                    <div className="flex gap-8 mb-8 border-b border-slate-800">
+                        {['overview', 'comparison', 'strategy'].map(tab => (
+                            <button key={tab} onClick={() => setView(tab)} className={`pb-4 text-sm font-medium transition-all ${view === tab ? 'tab-active' : 'text-slate-500 hover:text-slate-300'}`}>
+                                {tab === 'overview' && '核心工具透视'}
+                                {tab === 'comparison' && '多维对比图表'}
+                                {tab === 'strategy' && '决策指南'}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* Overview View */}
+                    {view === 'overview' && (
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <div className="lg:col-span-4 space-y-3">
+                                {Object.values(toolsData).map(tool => (
+                                    <div key={tool.id} onClick={() => setSelectedId(tool.id)} className={`p-4 rounded-xl cursor-pointer transition-all border ${selectedId === tool.id ? 'bg-slate-800 border-indigo-500 shadow-lg shadow-indigo-900/20' : 'bg-slate-900/50 border-slate-800 hover:border-slate-600'}`}>
+                                        <div className="font-bold text-lg">{tool.name}</div>
+                                        <div className="text-xs text-slate-500 mb-2">{tool.company}</div>
+                                        <div className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full inline-block bg-gradient-to-r ${tool.color} text-white`}>
+                                            {tool.price}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="lg:col-span-8">
+                                <div className="glass-card rounded-2xl p-8 min-h-[500px]">
+                                    <div className="mb-8">
+                                        <h2 className="text-3xl font-bold mb-2">{current.name}</h2>
+                                        <p className="text-indigo-400 font-medium">技术核心: {current.tech}</p>
+                                    </div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                                        <div>
+                                            <h3 className="text-emerald-400 text-sm font-bold uppercase mb-4 tracking-widest">核心优势</h3>
+                                            <ul className="space-y-3">
+                                                {current.pros.map((p, i) => <li key={i} className="text-sm flex gap-2"><span className="text-emerald-500">✔</span> {p}</li>)}
+                                            </ul>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-rose-400 text-sm font-bold uppercase mb-4 tracking-widest">潜在挑战</h3>
+                                            <ul className="space-y-3">
+                                                {current.cons.map((c, i) => <li key={i} className="text-sm flex gap-2"><span className="text-rose-500">✘</span> {c}</li>)}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div className="bg-slate-950/50 p-6 rounded-xl border border-slate-800">
+                                        <div className="text-xs text-slate-500 font-bold mb-2 uppercase">分析师结论</div>
+                                        <p className="text-slate-200 italic leading-relaxed text-lg">"{current.conclusion}"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Comparison View */}
+                    {view === 'comparison' && (
+                        <div className="glass-card rounded-2xl overflow-hidden overflow-x-auto">
+                            <table className="w-full text-left text-sm">
+                                <thead className="bg-slate-800/50 text-slate-400 uppercase text-xs">
+                                    <tr>
+                                        <th className="px-6 py-4">维度</th>
+                                        <th className="px-6 py-4 text-indigo-400">Kimi Code</th>
+                                        <th className="px-6 py-4">Cursor</th>
+                                        <th className="px-6 py-4">Trae</th>
+                                        <th className="px-6 py-4">Claude Code</th>
+                                        <th className="px-6 py-4">Antigravity</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800">
+                                    <tr>
+                                        <td className="px-6 py-4 font-bold">配额机制</td>
+                                        <td className="px-6 py-4">5小时滚动窗口</td>
+                                        <td className="px-6 py-4">$20 额度池 + Auto</td>
+                                        <td className="px-6 py-4">无限慢速队列</td>
+                                        <td className="px-6 py-4">5小时滚动 (极低)</td>
+                                        <td className="px-6 py-4">周限制 (Weekly)</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="px-6 py-4 font-bold">具体限额</td>
+                                        <td className="px-6 py-4">300-1200次/5h</td>
+                                        <td className="px-6 py-4">消耗完需降级/付费</td>
+                                        <td className="px-6 py-4">600次快速/无限慢速</td>
+                                        <td className="px-6 py-4">10-40次/5h</td>
+                                        <td className="px-6 py-4">动态限制(易耗尽)</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="px-6 py-4 font-bold">性价比评分</td>
+                                        <td className="px-6 py-4 text-emerald-400 font-bold">★★★★★</td>
+                                        <td className="px-6 py-4">★★★☆☆</td>
+                                        <td className="px-6 py-4 text-emerald-400">★★★★★</td>
+                                        <td className="px-6 py-4">★☆☆☆☆</td>
+                                        <td className="px-6 py-4">★★☆☆☆</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+
+                    {/* Strategy View */}
+                    {view === 'strategy' && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="p-6 bg-slate-900/80 rounded-2xl border border-indigo-500/30">
+                                <h3 className="text-xl font-bold mb-4">追求极致性价比</h3>
+                                <p className="text-slate-400 text-sm mb-4">如果您是独立开发者或学生，推荐首选 <strong>Trae</strong>。利用其"无限慢速请求"可以免费或极低成本处理大量耗时任务。</p>
+                            </div>
+                            <div className="p-6 bg-slate-900/80 rounded-2xl border border-purple-500/30">
+                                <h3 className="text-xl font-bold mb-4">重度 Agent 循环</h3>
+                                <p className="text-slate-400 text-sm mb-4">如果您频繁让 AI 进行循环调试和多轮修复，<strong>Kimi Code</strong> 的高频配额（300+次/5h）是目前市面上唯一的"算力自由"方案。</p>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
